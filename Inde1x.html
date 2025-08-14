@@ -1,0 +1,292 @@
+08.14 2:40 AM
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>T&R | A Leading Firm</title>
+  <meta name="description" content="T&R — A leading firm in Audit, Compliance & Taxation. Company/LLP Incorporation, ROC & GST Compliance, ITR Filing.">
+  <style>
+    :root{
+      --brand:#0a1a3f;      /* deep navy */
+      --brand-2:#12306b;    /* lighter navy */
+      --accent:#f1c40f;     /* gold */
+      --text:#0f172a;       /* slate-900 */
+      --muted:#6b7280;      /* gray-500 */
+      --card:#f5f7fb;
+      --radius:16px;
+      --shadow:0 10px 25px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+      color:var(--text); line-height:1.6; background:#fff;
+    }
+    /* Header */
+    .topbar{
+      position:fixed; inset:0 0 auto 0; background:rgba(10,26,63,.9); color:#fff; z-index:50;
+      backdrop-filter:saturate(130%) blur(6px); border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .wrap{max-width:1140px; margin:0 auto; padding:0 20px}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; height:64px;
+    }
+    .brand{display:flex; align-items:center; gap:12px; color:#fff; text-decoration:none}
+    .brand .logo{
+      width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#ffd95a);
+      display:grid; place-items:center; color:var(--brand); font-weight:900; box-shadow:var(--shadow)
+    }
+    .brand h1{font-size:18px; margin:0}
+    .nav a{color:#fff; text-decoration:none; margin-left:18px; font-weight:600; opacity:.95}
+    .nav a:hover{opacity:1; text-decoration:underline}
+    /* Hero */
+    .hero{
+      margin-top:64px; min-height:72vh; display:grid; place-items:center; text-align:center; color:#fff;
+      background:
+        linear-gradient( to bottom, rgba(10,26,63,.70), rgba(10,26,63,.85) ),
+        url('https://source.unsplash.com/1600x900/?corporate,office,boardroom') center/cover no-repeat;
+      padding:80px 20px;
+    }
+    .hero h2{font-size:40px; line-height:1.15; margin:0 0 10px}
+    .hero p{max-width:760px; margin:10px auto 24px; opacity:.95}
+    .btn{
+      display:inline-block; padding:12px 20px; border-radius:10px; font-weight:700; text-decoration:none;
+      background:var(--accent); color:var(--brand); box-shadow:var(--shadow)
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.secondary{background:#fff; color:var(--brand); border:1px solid #e5e7eb}
+    /* Sections */
+    section{padding:72px 20px}
+    h3.section-title{
+      text-align:center; font-size:28px; margin:0 0 10px;
+    }
+    p.section-sub{ text-align:center; color:var(--muted); margin:0 0 32px}
+    /* About */
+    .about{
+      background:#fff;
+    }
+    .about-card{
+      display:grid; gap:24px; grid-template-columns: 1.2fr .8fr; align-items:center;
+      background:var(--card); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow);
+    }
+    .about img{
+      width:100%; height:100%; border-radius:var(--radius); object-fit:cover;
+      box-shadow:var(--shadow)
+    }
+    /* Services */
+    .services{background:#fff}
+    .grid{
+      display:grid; gap:20px; grid-template-columns: repeat(4,1fr);
+    }
+    .card{
+      background:#fff; border:1px solid #e5e7eb; border-radius:var(--radius); padding:20px; box-shadow:var(--shadow);
+      transition:.2s; display:flex; flex-direction:column; align-items:flex-start; gap:12px;
+    }
+    .card:hover{transform:translateY(-3px)}
+    .card img.thumb{
+      width:100%; height:140px; object-fit:cover; border-radius:12px
+    }
+    .price{font-weight:800; color:var(--brand)}
+    .card .small{color:var(--muted); font-size:14px}
+    .card button{
+      margin-top:auto; border:0; background:var(--brand); color:#fff; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700
+    }
+    .card button:hover{background:var(--brand-2)}
+    /* Gallery */
+    .gallery{
+      background:#f8fafc;
+    }
+    .gallery-grid{
+      display:grid; gap:10px; grid-template-columns:repeat(6,1fr);
+    }
+    .gallery-grid img{
+      width:100%; height:140px; object-fit:cover; border-radius:12px
+    }
+    /* Contact */
+    .contact .flex{
+      display:grid; gap:24px; grid-template-columns: 1fr 1fr;
+    }
+    form{
+      display:grid; gap:12px; background:#fff; padding:20px; border:1px solid #e5e7eb; border-radius:var(--radius); box-shadow:var(--shadow)
+    }
+    input, textarea{
+      padding:12px; border:1px solid #d1d5db; border-radius:10px; font-size:15px; width:100%
+    }
+    textarea{min-height:120px; resize:vertical}
+    .contact-card{
+      background:var(--card); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)
+    }
+    /* Footer */
+    footer{
+      background:var(--brand); color:#fff; text-align:center; padding:22px
+    }
+    /* Modal */
+    .modal{
+      position:fixed; inset:0; background:rgba(0,0,0,.5); display:none; align-items:center; justify-content:center; z-index:100
+    }
+    .modal.active{display:flex}
+    .modal-card{
+      background:#fff; border-radius:16px; padding:22px; max-width:520px; width:92%;
+      box-shadow:var(--shadow)
+    }
+    .modal-card h4{margin:0 0 6px}
+    .modal-card p{margin:10px 0}
+    .modal-card .tag{display:inline-block; padding:6px 10px; background:#eef2ff; color:#3730a3; border-radius:999px; font-weight:700; font-size:13px}
+    .modal-card .actions{display:flex; gap:10px; justify-content:flex-end; margin-top:12px}
+    .modal-card button{border:0; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700}
+    .btn-close{background:#e5e7eb}
+    .btn-call{background:var(--brand); color:#fff}
+    /* Responsive */
+    @media (max-width: 1024px){
+      .grid{grid-template-columns: repeat(2,1fr)}
+      .gallery-grid{grid-template-columns: repeat(3,1fr)}
+      .about-card{grid-template-columns:1fr}
+    }
+    @media (max-width: 560px){
+      .nav a{margin-left:12px; font-size:14px}
+      .hero h2{font-size:30px}
+      .gallery-grid{grid-template-columns: repeat(2,1fr)}
+      .contact .flex{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#home">
+          <div class="logo">T&R</div>
+          <h1>T&R — Audit • Compliance • Taxation</h1>
+        </a>
+        <div>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="wrap" style="text-align:center">
+      <h2>Trusted Partner for Incorporation, Compliance & Tax</h2>
+      <p>Leading professional services for Companies & LLPs — seamless incorporation, ROC & GST compliance, and accurate ITR filing.</p>
+      <a class="btn" href="#services">View Services & Prices</a>
+      <a class="btn secondary" href="#contact" style="margin-left:8px">Talk to Us</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <div class="wrap">
+      <h3 class="section-title">About Us</h3>
+      <p class="section-sub">Regulatory clarity • Financial accuracy • On-time delivery</p>
+
+      <div class="about-card">
+        <div>
+          <h4 style="margin:0 0 8px; font-size:22px">T&R — A Leading Firm in Audit, Compliance & Taxation</h4>
+          <p>
+            The firm is led by <strong>Tushar Rastogi</strong> — a <strong>Company Secretary</strong>, currently
+            pursuing <strong>Chartered Accountancy (CA)</strong> and <strong>LL.M</strong>. Academic background includes
+            <strong>BBA</strong> and <strong>LL.B</strong>, with certifications in <strong>NISM Merchant Banking (MB)</strong> and
+            <strong>NISM Research Analysis (RA)</strong>. We combine legal precision with financial depth to deliver outcome-focused services.
+          </p>
+          <ul style="margin:0; padding-left:18px">
+            <li>Companies & LLP Incorporation</li>
+            <li>ROC & Corporate Compliance</li>
+            <li>GST Registration & Returns</li>
+            <li>Income Tax Returns & Advisory</li>
+            <li>Internal & Management Audits</li>
+          </ul>
+        </div>
+        <img src="https://source.unsplash.com/900x700/?law,documents" alt="Professional legal & compliance">
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="services">
+    <div class="wrap">
+      <h3 class="section-title">Our Services & Prices</h3>
+      <p class="section-sub">Tap a service to see inclusions, timelines and engagement options.</p>
+
+      <div class="grid">
+        <!-- Incorporation -->
+        <article class="card">
+          <img class="thumb" src="https://source.unsplash.com/800x600/?startup,registration" alt="Company/LLP Incorporation">
+          <h4>Company / LLP Incorporation</h4>
+          <div class="small">Name approval, DIN, PAN, TAN, MoA/AoA/LLP Agreement</div>
+          <div class="price">₹4,999 <span class="small">(professional fee)</span></div>
+          <button data-modal="inc">View Details</button>
+        </article>
+
+        <!-- ITR Filing -->
+        <article class="card">
+          <img class="thumb" src="https://source.unsplash.com/800x600/?tax,calculator" alt="ITR Filing">
+          <h4>ITR Filing</h4>
+          <div class="small">Individuals, proprietors, salary & capital gains</div>
+          <div class="price">₹1,099 <span class="small">(starting)</span></div>
+          <button data-modal="itr">View Details</button>
+        </article>
+
+        <!-- GST Compliance -->
+        <article class="card">
+          <img class="thumb" src="https://source.unsplash.com/800x600/?gst,finance" alt="GST Compliance">
+          <h4>GST Compliance</h4>
+          <div class="small">Registration, monthly/quarterly returns, reconciliations</div>
+          <div class="price">₹1,999 <span class="small">(starting)</span></div>
+          <button data-modal="gst">View Details</button>
+        </article>
+
+        <!-- ROC Compliance -->
+        <article class="card">
+          <img class="thumb" src="https://source.unsplash.com/800x600/?corporate,compliance" alt="ROC Compliance">
+          <h4>ROC Compliance</h4>
+          <div class="small">Annual filing, event-based filings, minutes & registers</div>
+          <div class="price">₹2,499 <span class="small">(starting)</span></div>
+          <button data-modal="roc">View Details</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="gallery">
+    <div class="wrap">
+      <h3 class="section-title">Professional Gallery</h3>
+      <p class="section-sub">A quick glimpse of our work ethos — diligence, structure, and clarity.</p>
+      <div class="gallery-grid">
+        <img src="https://source.unsplash.com/600x400/?audit,team" alt="Audit teamwork">
+        <img src="https://source.unsplash.com/600x400/?balance-sheet,finance" alt="Financial analysis">
+        <img src="https://source.unsplash.com/600x400/?compliance,documents" alt="Compliance documentation">
+        <img src="https://source.unsplash.com/600x400/?gst,invoice" alt="GST documentation">
+        <img src="https://source.unsplash.com/600x400/?law,contract" alt="Legal contract">
+        <img src="https://source.unsplash.com/600x400/?office,boardroom" alt="Boardroom meeting">
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h3 class="section-title">Contact Us</h3>
+      <p class="section-sub">We usually respond within a few hours on business days.</p>
+
+      <div class="flex">
+        <form action="https://formspree.io/f/mvgpejzg" method="POST">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+          <textarea name="message" placeholder="Your Message" required></textarea>
+          <button class="btn" type="submit">Send Message</button>
+        </form>
+
+        <div class="contact-card">
+          <h4 style="margin-top:0">T&R — Audit • Compliance • Taxation</h4>
+          <p><strong>Phone:</strong> <a href="tel:+918126891074">8126891074</a></p>
+          <p><strong>Email:</strong> <a href="mailto:rastogit189@gmail.com">rastogit189@gmail.com<
+            
